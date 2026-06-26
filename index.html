@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乘加兆租賃管理顧問</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK TC', sans-serif;
+            background: linear-gradient(135deg, #FFF8F4 0%, #FCE7E9 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #26324A 0%, #3A4A6A 100%);
+            padding: 40px 24px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 32px 24px;
+        }
+
+        .link-item {
+            margin-bottom: 16px;
+        }
+
+        .link-button {
+            display: block;
+            width: 100%;
+            padding: 16px 20px;
+            background: linear-gradient(135deg, #F2A0A6 0%, #E88A94 100%);
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(201, 79, 92, 0.2);
+            text-align: center;
+        }
+
+        .link-button:hover {
+            background: linear-gradient(135deg, #E88A94 0%, #DE7080 100%);
+            box-shadow: 0 6px 16px rgba(201, 79, 92, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .link-button:active {
+            transform: scale(0.98);
+        }
+
+        .link-button.secondary {
+            background: linear-gradient(135deg, #D8A84E 0%, #C89840 100%);
+            box-shadow: 0 4px 12px rgba(216, 168, 78, 0.2);
+        }
+
+        .link-button.secondary:hover {
+            background: linear-gradient(135deg, #C89840 0%, #B88830 100%);
+            box-shadow: 0 6px 16px rgba(216, 168, 78, 0.3);
+        }
+
+        .link-label {
+            display: block;
+            font-size: 12px;
+            opacity: 0.7;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #26324A;
+        }
+
+        .footer {
+            background: #FFF3F0;
+            padding: 20px 24px;
+            text-align: center;
+            border-top: 1px solid #E5C8BD;
+            font-size: 11px;
+            color: #999;
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .content {
+                padding: 24px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>乘加兆</h1>
+            <p>租賃管理顧問有限公司</p>
+        </div>
+
+        <div class="content">
+            <div class="link-item">
+                <span class="link-label">🔗 一鍵連結表單（含台南五星級找房網）</span>
+                <a href="link_page.html" class="link-button">租屋首選乘加兆</a>
+            </div>
+
+            <div class="link-item">
+                <span class="link-label">🔗 一鍵連結表單（不含台南五星級找房網）</span>
+                <a href="link_page_no_tainan.html" class="link-button">租屋首選乘加兆</a>
+            </div>
+
+            <div class="link-item">
+                <span class="link-label">📝 店鋪需求單表單</span>
+                <a href="shop_inquiry_form.html" class="link-button secondary">填寫需求單</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>乘加兆租賃管理顧問有限公司 © 2026</p>
+            <p>（106）高市字第01306號　王淑琴</p>
+        </div>
+    </div>
+</body>
+</html>

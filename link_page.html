@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一鍵連結表單</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK TC', sans-serif;
+            background: linear-gradient(135deg, #FFF8F4 0%, #FCE7E9 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #26324A 0%, #3A4A6A 100%);
+            padding: 40px 24px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .header p {
+            font-size: 13px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .content {
+            padding: 32px 24px;
+        }
+
+        .link-group {
+            margin-bottom: 20px;
+        }
+
+        .link-button {
+            display: block;
+            width: 100%;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            background: linear-gradient(135deg, #F2A0A6 0%, #E88A94 100%);
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(201, 79, 92, 0.2);
+            text-align: center;
+            word-break: break-word;
+        }
+
+        .link-button:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 8px rgba(201, 79, 92, 0.3);
+        }
+
+        .link-button:hover {
+            background: linear-gradient(135deg, #E88A94 0%, #DE7080 100%);
+            box-shadow: 0 6px 16px rgba(201, 79, 92, 0.3);
+        }
+
+        .link-button.secondary {
+            background: linear-gradient(135deg, #D8A84E 0%, #C89840 100%);
+            box-shadow: 0 4px 12px rgba(216, 168, 78, 0.2);
+        }
+
+        .link-button.secondary:hover {
+            background: linear-gradient(135deg, #C89840 0%, #B88830 100%);
+            box-shadow: 0 6px 16px rgba(216, 168, 78, 0.3);
+        }
+
+        .link-label {
+            display: block;
+            font-size: 13px;
+            opacity: 0.75;
+            margin-bottom: 6px;
+            margin-left: 2px;
+            font-weight: 500;
+        }
+
+        .divider {
+            height: 1px;
+            background: #E5C8BD;
+            margin: 24px 0;
+        }
+
+        .footer {
+            background: #FFF3F0;
+            padding: 24px;
+            text-align: center;
+            border-top: 1px solid #E5C8BD;
+        }
+
+        .footer h3 {
+            font-size: 14px;
+            color: #26324A;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .company-info {
+            font-size: 12px;
+            color: #5E5E5E;
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+
+        .company-name {
+            font-weight: 600;
+            color: #26324A;
+        }
+
+        .license-info {
+            font-size: 11px;
+            color: #999;
+            margin-top: 8px;
+        }
+
+        .heart {
+            color: #C94F5C;
+            font-size: 18px;
+            margin-right: 4px;
+        }
+
+        @media (max-width: 360px) {
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .link-button {
+                padding: 16px 18px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>租屋首選乘加兆</h1>
+            <p>內政部公開資訊與找房網</p>
+        </div>
+
+        <div class="content">
+            <div class="link-group">
+                <span class="link-label">📋 租屋補貼試算</span>
+                <a href="https://share.google/YTDOJmWFIFAHt5Vxk" class="link-button">租屋補貼試算</a>
+            </div>
+
+            <div class="link-group">
+                <span class="link-label">📋 申請租屋補貼</span>
+                <a href="https://pip.moi.gov.tw/Publicize/Info/B1020" class="link-button">申請租屋補貼</a>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="link-group">
+                <span class="link-label"><span class="heart">♥</span>台南五星級找房網</span>
+                <a href="https://reurl.cc/M2KN8L" class="link-button secondary">更多物件請看這裡</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="company-info" style="margin-bottom: 16px;">
+                <div class="company-name">乘加兆租賃管理顧問有限公司</div>
+                <div>（106）高市字第01306號　王淑琴</div>
+            </div>
+            <div class="company-info" style="font-size: 11px; line-height: 1.8; color: #666;">
+                <div style="margin-bottom: 8px;"><strong>成交收取半個月租金作為租賃契約仲介費</strong></div>
+                <div><strong>頂讓物件收取頂讓金額10%作為仲介服務費</strong></div>
+            </div>
+            <div class="license-info">
+                © 2026 乘加兆租賃管理顧問有限公司
+            </div>
+        </div>
+    </div>
+</body>
+</html>

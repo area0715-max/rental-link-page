@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>店鋪需求單</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK TC', sans-serif;
+            background: linear-gradient(135deg, #FFF8F4 0%, #FCE7E9 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #26324A 0%, #3A4A6A 100%);
+            padding: 30px 24px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .form-content {
+            padding: 32px 24px;
+        }
+
+        .form-section {
+            margin-bottom: 28px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #26324A;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #F2A0A6;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #26324A;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #E5C8BD;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="tel"]:focus,
+        input[type="date"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #F2A0A6;
+            box-shadow: 0 0 0 3px rgba(242, 160, 166, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .copy-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #D8A84E 0%, #C89840 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(216, 168, 78, 0.2);
+        }
+
+        .copy-btn:hover {
+            background: linear-gradient(135deg, #C89840 0%, #B88830 100%);
+            box-shadow: 0 6px 16px rgba(216, 168, 78, 0.3);
+        }
+
+        .copy-btn:active {
+            transform: scale(0.98);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #26324A;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .footer {
+            background: #FFF3F0;
+            padding: 20px 24px;
+            text-align: center;
+            border-top: 1px solid #E5C8BD;
+            font-size: 11px;
+            color: #999;
+        }
+
+        .required {
+            color: #C94F5C;
+        }
+
+        @media (max-width: 480px) {
+            .form-content {
+                padding: 24px 16px;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .checkbox-group {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>店鋪需求單</h1>
+            <p>乘加兆租賃管理顧問有限公司</p>
+        </div>
+
+        <form class="form-content" id="shopForm">
+            <!-- 基本資訊 -->
+            <div class="form-section">
+                <div class="section-title">📋 基本資訊</div>
+                
+                <div class="form-group">
+                    <label for="name">怎麼稱呼 <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" required placeholder="請輸入姓名">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">聯絡電話 <span class="required">*</span></label>
+                    <input type="tel" id="phone" name="phone" required placeholder="請輸入電話號碼">
+                </div>
+            </div>
+
+            <!-- 店面資訊 -->
+            <div class="form-section">
+                <div class="section-title">🏪 店面資訊</div>
+                
+                <div class="form-group">
+                    <label for="industry">店面行業別（營業項目） <span class="required">*</span></label>
+                    <input type="text" id="industry" name="industry" required placeholder="例：皮拉提斯教室、餐廳等">
+                </div>
+
+                <div class="form-group">
+                    <label for="service">主要產品 / 服務內容簡述 <span class="required">*</span></label>
+                    <textarea id="service" name="service" required placeholder="請簡述您的主要服務內容"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="startDate">預計起租時間</label>
+                    <input type="date" id="startDate" name="startDate">
+                </div>
+            </div>
+
+            <!-- 營業資訊 -->
+            <div class="form-section">
+                <div class="section-title">📝 營業資訊</div>
+                
+                <div class="form-group">
+                    <label>是否已有營業登記 <span class="required">*</span></label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="radio" id="reg_yes" name="registration" value="是" required>
+                            <label for="reg_yes">是</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="reg_no" name="registration" value="無">
+                            <label for="reg_no">無</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 租金與坪數 -->
+            <div class="form-section">
+                <div class="section-title">💰 租金與坪數</div>
+                
+                <div class="form-group">
+                    <label for="budget">租金預算範圍 <span class="required">*</span></label>
+                    <input type="text" id="budget" name="budget" required placeholder="例：25000-40000">
+                </div>
+
+                <div class="form-group">
+                    <label for="area">店面坪數範圍</label>
+                    <input type="text" id="area" name="area" placeholder="例：10-20坪">
+                </div>
+            </div>
+
+            <!-- 地點需求 -->
+            <div class="form-section">
+                <div class="section-title">📍 地點需求</div>
+                
+                <div class="form-group">
+                    <label for="location">希望在哪些區域 / 路段找店</label>
+                    <textarea id="location" name="location" placeholder="請輸入希望的區域或路段"></textarea>
+                </div>
+            </div>
+
+            <!-- 特殊需求 -->
+            <div class="form-section">
+                <div class="section-title">⚙️ 特殊需求</div>
+                
+                <div class="form-group">
+                    <label>是否需要動力電 <span class="required">*</span></label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="radio" id="power_yes" name="power" value="需要" required>
+                            <label for="power_yes">需要</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="power_no" name="power" value="不需要">
+                            <label for="power_no">不需要</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>是否接受頂讓或僅找空店 <span class="required">*</span></label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="radio" id="transfer_yes" name="transfer" value="接受頂讓" required>
+                            <label for="transfer_yes">接受頂讓</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="transfer_no" name="transfer" value="空店">
+                            <label for="transfer_no">空店</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>需要住商合一空間 <span class="required">*</span></label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="radio" id="mixed_yes" name="mixed" value="需要" required>
+                            <label for="mixed_yes">需要</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="mixed_no" name="mixed" value="非必需">
+                            <label for="mixed_no">非必需</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="special">是否有特殊限制或需求（如裝潢限制、樓層、門面寬等）</label>
+                    <textarea id="special" name="special" placeholder="請輸入特殊需求"></textarea>
+                </div>
+            </div>
+
+            <!-- 確認事項 -->
+            <div class="form-section">
+                <div class="section-title">✅ 確認事項</div>
+                
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="tax" name="tax" required>
+                        <label for="tax">是否了解租金需加計稅額 12.11%</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="fee" name="fee" required>
+                        <label for="fee">是否清楚成交時會需收一次性服務費（等同 50% 租金）</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="copy-btn" id="copyBtn" style="width: 100%; margin-top: 24px;">📋 複製文字</button>
+        </form>
+
+        <div class="footer">
+            <p>乘加兆租賃管理顧問有限公司 © 2026</p>
+            <p>（106）高市字第01306號　王淑琴</p>
+        </div>
+    </div>
+
+    <script>
+        function generateMessage() {
+            const formData = new FormData(document.getElementById('shopForm'));
+            const data = Object.fromEntries(formData);
+            
+            const message = `*店鋪需求單*
+
+📋 基本資訊
+姓名：${data.name}
+電話：${data.phone}
+
+🏪 店面資訊
+行業別：${data.industry}
+服務內容：${data.service}
+起租時間：${data.startDate || '未指定'}
+
+📝 營業資訊
+營業登記：${data.registration}
+
+💰 租金與坪數
+租金預算：${data.budget}
+坪數範圍：${data.area || '未指定'}
+
+📍 地點需求
+${data.location || '未指定'}
+
+⚙️ 特殊需求
+動力電：${data.power}
+頂讓/空店：${data.transfer}
+住商合一：${data.mixed}
+其他需求：${data.special || '無'}
+
+✅ 確認事項
+稅額確認：${data.tax ? '已確認' : '未確認'}
+服務費確認：${data.fee ? '已確認' : '未確認'}`;
+            
+            return message;
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 2000);
+        }
+
+        // 複製按鈕
+        document.getElementById('copyBtn').addEventListener('click', function() {
+            const message = generateMessage();
+            navigator.clipboard.writeText(message).then(() => {
+                showToast('✓ 已複製到剪貼板');
+            }).catch(() => {
+                showToast('✗ 複製失敗，請重試');
+            });
+        });
+
+
+    </script>
+</body>
+</html>
